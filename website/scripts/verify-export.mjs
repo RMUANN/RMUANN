@@ -108,7 +108,7 @@ for (const locale of locales) {
       const firstPaper = (page.match(/id="papers"[\s\S]*?<li\b[^>]*>([\s\S]*?)<\/li>/)?.[1] ?? "").replaceAll("<!-- -->", "");
       assert.match(firstPaper, /<h3 lang="en">TraceMotion:/);
       assert.match(firstPaper, /CCF A[\s\S]*?CHI <time dateTime="2027">2027<\/time>/);
-      assert.match(firstPaper, locale === "zh" ? /第一作者[\s\S]*?大修中🙏🙏🙏/ : /First author[\s\S]*?Major Revision 🙏🙏🙏/);
+      assert.match(firstPaper, locale === "zh" ? /第一作者[\s\S]*?已录用/ : /First author[\s\S]*?Accepted/);
       assert.equal([...page.matchAll(/<h3 lang="en">TraceMotion:/g)].length, 1);
       assert.match(firstPaper, locale === "zh" ? /用手写笔辅助改写动作提示词，并细调生成动作的对应片段。/ : /Stylus input helps users rewrite a motion prompt and refine the corresponding part of the generated motion\./);
       const traceMotionImage = preview ? "data:image/webp;base64," : basePath + "/papers/tracemotion.webp";
